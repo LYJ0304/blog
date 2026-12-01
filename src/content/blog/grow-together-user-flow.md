@@ -21,6 +21,15 @@ Grow Together(같이 키우기)는 보호자가 아이와 함께할 활동을 �
 
 일정 체험을 거쳐 로그인할 때는 이어서 할 작업이 있다. 기존 사용자는 바로 로그인하고, 새 사용자는 회원가입을 끝낸 뒤 로그인한다. 두 경우 모두 로그인에 성공하면 체험 날짜의 캘린더가 열리고 일정 추가 폼에 활동명, 시작 시간, 소요 시간이 채워진다. 사용자가 폼에서 내용을 확인하고 **저장**을 눌러야 일정이 등록된다.
 
+## 레퍼런스에서 가져온 설계 결정
+
+- **Vroom**에서는 아이의 연령을 기준으로 일상 활동을 좁혀 보는 방식을 참고했다. Grow Together에서는 **놀이 둘러보기**를 누르면 전체 목록부터 열리고, 연령은 필요한 사람만 선택하는 필터로 뒀다. 첫 화면에서 아이 정보를 입력하는 단계 없이 놀이를 살펴볼 수 있다. [Vroom](https://www.vroom.org/support)
+- **Dishcover**에서는 콘텐츠 탐색을 열어 두고 개인 저장이나 캘린더를 사용할 때 계정을 연결하는 흐름을 참고했다. Grow Together에서는 활동과 시간을 고르는 단계까지 열어 두고, **내 일정에 저장**을 눌렀을 때 로그인이나 회원가입을 안내한다. [Dishcover](https://dishcover.food/)
+- **IKEA Scan and Pack**에서는 게스트로 이용할 수 있는 기능과 계정에 남는 기록을 구분하는 방식을 참고했다. Grow Together의 저장 안내에는 방금 고른 활동명과 시간이 표시된다. 사용자는 로그인하면 이어서 어떤 일정을 캘린더에 담게 되는지 확인할 수 있다. [IKEA Scan and Pack](https://www.ikea.com/gb/en/customer-service/mobile-apps/scan-and-pack-as-you-shop-pubc3fed9a0/)
+- **Apple Human Interface Guidelines**의 계정 관리 가이드에서는 로그인 요청을 가능한 늦추는 원칙을 가져왔다. 시작 화면에는 로그인 진입점을 두고, 놀이를 둘러보거나 일정을 체험하는 동안에는 계정을 요구하지 않는다. [Apple HIG — Managing Accounts](https://developer.apple.com/design/human-interface-guidelines/managing-accounts)
+
+이 설계 결정은 비로그인 진입과 일정 저장 안내를 다듬은 PR에 기록했다. [Grow Together PR #276](https://github.com/LYJ0304/grow-together/pull/276)
+
 ## 구현에서 살펴볼 부분
 
 Expo Router의 보호 라우트가 로그인 상태에 따라 시작·탐색 화면과 앱 탭의 접근을 제어한다. 일정 체험에서 진입한 경우에는 로그인과 회원가입 화면 사이에서도 `trial` 파라미터를 유지한다. 인증이 끝나면 루트 레이아웃이 선택한 날짜의 캘린더로 이동시키고, 캘린더가 임시 선택값을 읽어 추가 폼을 한 번 연다.
