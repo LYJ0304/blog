@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 652" width="560" height="652" role="img" aria-labelledby="title description">
+  <title id="title">Grow Together 로그인 전후 흐름</title>
+  <desc id="description">세션이 있으면 앱 탭을 연다. 비로그인 사용자는 놀이를 탐색하고 일정을 체험할 수 있다. 일정을 저장하려면 로그인하고 캘린더의 일정 추가 폼에서 저장을 누른다.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#475569"/></marker></defs>
+  <rect width="560" height="652" rx="16" fill="#f8fafc"/>
+  <g fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M280 98 V112 H140 V132"/>
+    <path d="M280 98 V112 H420 V132"/>
+    <path d="M140 174 V208"/>
+    <path d="M140 250 V284"/>
+    <path d="M140 326 V360"/>
+    <path d="M140 402 V436"/>
+    <path d="M140 402 V418 H420 V436"/>
+    <path d="M140 478 V494 H280 V512"/>
+    <path d="M420 478 V494 H280 V512"/>
+    <path d="M280 554 V588"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="140" y="121" font-size="15" paint-order="stroke" stroke="#f8fafc" stroke-width="6">세션 없음</text>
+    <text x="420" y="121" font-size="15" paint-order="stroke" stroke="#f8fafc" stroke-width="6">세션 있음</text>
+    <rect x="160" y="56" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="280" y="83" font-size="16" font-weight="600">앱 시작 · 세션 확인</text>
+    <rect x="20" y="132" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="140" y="159" font-size="16" font-weight="600">시작 화면</text>
+    <rect x="300" y="132" width="240" height="42" rx="9" fill="#dcfce7" stroke="#86efac"/>
+    <text x="420" y="159" font-size="16" font-weight="600">홈 · 캘린더 · 상담 · 마이</text>
+    <rect x="20" y="208" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="140" y="235" font-size="16" font-weight="600">놀이 탐색 · 서비스 미리보기</text>
+    <rect x="20" y="284" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="140" y="311" font-size="16" font-weight="600">일정 체험 · 활동과 시간 선택</text>
+    <rect x="20" y="360" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="140" y="387" font-size="16" font-weight="600">내 일정에 저장</text>
+    <rect x="20" y="436" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="140" y="463" font-size="16" font-weight="600">기존 계정 → 로그인</text>
+    <rect x="300" y="436" width="240" height="42" rx="9" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="420" y="463" font-size="16" font-weight="600">신규 계정 → 가입 후 로그인</text>
+    <rect x="160" y="512" width="240" height="42" rx="9" fill="#dcfce7" stroke="#86efac"/>
+    <text x="280" y="539" font-size="16" font-weight="600">캘린더 · 일정 추가 폼 확인</text>
+    <rect x="160" y="588" width="240" height="42" rx="9" fill="#dcfce7" stroke="#86efac"/>
+    <text x="280" y="615" font-size="16" font-weight="600">저장 버튼 → 내 일정에 등록</text>
+  </g>
+</svg>
