@@ -20,3 +20,10 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Technical blog posts
+
+For requests to draft, revise, review, or prepare a blog post for publication, read
+and apply the [technical blog writing skill](.agents/skills/technical-blog-writing/SKILL.md)
+before starting work. This includes requests to write or post an article even when
+the skill is unnamed.
