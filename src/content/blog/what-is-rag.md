@@ -50,13 +50,13 @@ RAG와 파인튜닝은 같은 챗봇에 함께 적용할 수 있습니다. 재�
 
 ## Grow Together의 Vanilla RAG 아키텍처
 
-Grow Together에서는 문서를 미리 등록하는 흐름과 질문을 받을 때 답변을 만드는 흐름을 분리했습니다. 두 흐름은 같은 임베딩 모델을 사용하고, PostgreSQL의 pgvector를 통해 연결됩니다. 현재 구현은 Worker의 내부 API(`POST /internal/v1/rag/query`)에서 호출할 수 있습니다.
+Grow Together에서는 문서를 미리 등록하는 흐름과 질문을 받을 때 답변을 만드는 흐름을 분리했습니다. 두 흐름은 같은 임베딩 모델을 사용하고, PostgreSQL의 pgvector를 통해 연결됩니다. 기준 구현은 활성화했을 때 Worker의 내부 API(`POST /internal/v1/rag/query`)에서 호출할 수 있습니다. [Worker RAG 문서](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/worker/docs/rag.md)
 
 ![Grow Together의 Vanilla RAG 구조. 등록 CLI가 문서 청크와 임베딩을 pgvector에 저장하고, Worker가 질문과 유사한 청크를 찾아 생성 모델에 전달합니다. 관련 근거가 없으면 no_context를 반환합니다.](../../assets/grow-together-rag-architecture.svg)
 
-1. **문서 등록.** 운영자가 CLI로 텍스트를 등록하면 800자 단위로 나누되 이웃 청크가 120자씩 겹치도록 합니다. OpenRouter를 통해 `text-embedding-3-small`로 청크의 벡터를 만들고, 청크 원문과 출처 정보도 함께 저장합니다.
+1. **문서 등록.** 운영자가 CLI로 텍스트를 등록하면 최대 800자 단위로 나누되 이웃 청크가 최대 120자 겹치도록 합니다. OpenRouter를 통해 `text-embedding-3-small`로 청크의 벡터를 만들고, 청크 원문과 출처 정보도 함께 저장합니다.
 2. **질문 처리.** Worker는 같은 모델로 질문을 임베딩하고, 지정한 컬렉션 안에서 코사인 유사도가 높은 청크를 찾습니다. 기본값으로 상위 4개까지 조회하고, 유사도가 0.35 이상인 청크를 답변의 근거로 사용합니다. 쓸 수 있는 청크가 없으면 생성 모델 호출을 건너뛰고 `no_context`를 반환합니다.
-3. **답변 생성.** Worker는 질문과 청크를 OpenRouter에 설정된 생성 모델에 전달합니다. 생성 결과가 참조한 출처 ID가 실제로 전달한 목록에 있는지 검증한 뒤, 답변과 인용한 출처를 반환합니다.
+3. **답변 생성.** Worker는 질문과 청크를 OpenRouter에 설정된 생성 모델에 전달합니다. 생성 결과가 참조한 출처 ID가 실제로 전달한 목록에 있는지 검증한 뒤, 답변과 생성에 사용한 근거 목록을 반환합니다. 인용 ID를 검증해도 답변 내용이 출처에 근거하는지는 별도로 평가해야 합니다. [Grow Together RAG 도입기](/posts/grow-together-rag/)
 
 이 구현에서 ‘Vanilla’는 질문을 임베딩해 검색하고 그 결과를 곧바로 생성 단계에 전달하는 기본 구조를 뜻합니다. 파인튜닝이나 검색 결과를 다시 평가해 순서를 정하는 리랭킹 없이, 기존 모델을 호출하는 순서와 모델에 넘길 자료를 Worker가 관리합니다.
 
