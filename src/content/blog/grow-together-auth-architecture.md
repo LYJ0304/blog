@@ -5,7 +5,7 @@ pubDate: 'Dec 5 2026'
 tags: ['Grow Together', '인증', 'Spring Boot', 'Expo Router']
 ---
 
-같이 키우기에서는 계정 없이도 놀이를 탐색하고, 일정과 한 줄 일기를 체험할 수 있다. 그 기록을 내 계정에 남기는 순간에 로그인한다. 이 글에서는 체험 데이터를 들고 로그인하는 앱과, 토큰을 검증하고 기록의 소유자를 결정하는 서버가 어떻게 역할을 나누는지 살펴본다. 구현은 2026년 12월 5일 기준 `main`을 기준으로 했다. [Grow Together 소스](https://github.com/LYJ0304/grow-together/tree/3ba23fa)
+같이 키우기에서는 계정 없이도 놀이를 탐색하고, 일정과 한 줄 일기를 체험할 수 있다. 그 기록을 내 계정에 남기는 순간에 로그인한다. 이 글에서는 체험 데이터를 들고 로그인하는 앱과, 토큰을 검증하고 기록의 소유자를 결정하는 서버가 어떻게 역할을 나누는지 살펴본다. 구현은 2026년 12월 5일의 `main` 커밋을 살펴봤다. [Grow Together 소스](https://github.com/LYJ0304/grow-together/tree/3ba23fa)
 
 ## 로그인 상태를 정하는 두 경계
 
@@ -56,10 +56,12 @@ Spring Security는 HTTP 세션을 생성하지 않는 설정을 사용한다. �
 
 기준 커밋의 서버 기본값은 액세스 토큰 15분, 로그인 시점부터 세션 최대 14일이다. 액세스 토큰이 15분마다 만료돼도 유효한 리프레시 토큰으로 다시 발급받을 수 있다. 환경별 배포 설정에서 기본값을 재정의할 수 있다. [서버 설정](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/api/src/main/resources/application.yml) · [네이티브 토큰 저장소](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/mobile/src/lib/auth-storage.ts) · [웹 토큰 저장소](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/mobile/src/lib/auth-storage.web.ts)
 
-별도 PR에서는 갱신 성공 후 30일의 미사용 기간과 최초 로그인부터 최대 180일의 상한을 제안했다. 이전 로그인 시각을 저장하지 않은 기존 세션은 만료 전에 첫 갱신에 성공하면 그 시점부터 새 정책을 적용받도록 설계했다. 이 변경은 기준 커밋에 포함되지 않았다. [세션 갱신 정책 PR #286](https://github.com/LYJ0304/grow-together/pull/286)
+별도 PR에서는 갱신 성공 후 30일의 미사용 기간과 최초 로그인부터 최대 180일의 상한을 제안했다. 이전 로그인 시각을 저장하지 않은 기존 세션은 만료 전에 첫 갱신에 성공하면 그 시점부터 새 정책을 적용받도록 설계했다. 2026년 12월 5일 기준 이 PR은 검토 중이다. [세션 갱신 정책 PR #286](https://github.com/LYJ0304/grow-together/pull/286)
 
 ## 비로그인 체험을 회원 기록으로 이어가기
 
 Welcome에서 바로 로그인하면 일반 회원 화면으로 들어간다. **오늘 둘러보기**를 고르면 연령과 상황을 선택하고, 추천 일정과 한 줄 일기를 체험할 수 있다. 작성한 기록이 있으면 **로그인하고 저장하기** 화면으로 이어지고, 저장할 기록이 없으면 오늘 예시를 열어준다. [게스트 체험 화면](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/mobile/app/%28guest%29/guest-guide.tsx)
 
 체험 기록과 저장 의도는 앱 메모리에 보관한다. 로그인과 회원가입 사이를 오갈 때 저장 의도를 유지하고, 인증에 성공한 세션에서만 일정·일기 API로 기록을 보낸다. 기존 일기가 있는 날짜에는 일기를 덮어쓰지 않고, 체험에서 쓴 문장을 복사할 수 있게 안내한다. 로그인할 이유를 사용자가 방금 한 작업과 연결하면서, 회원 데이터는 인증을 확인한 뒤에만 생성하는 구조다. [로그인과 저장 연결](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/mobile/src/components/auth-screen.tsx) · [체험 기록 저장](https://github.com/LYJ0304/grow-together/blob/3ba23fa/apps/mobile/src/lib/guest/save.ts)
+
+화면에서 체험을 시작해 저장까지 어떻게 이동하는지는 [로그인 전후 사용자 흐름](/posts/grow-together-user-flow/)에서 살펴본다.
